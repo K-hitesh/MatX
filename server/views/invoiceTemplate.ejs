@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Invoice - <%= order.orderNumber %></title>
+  <style>
+    body { font-family: Arial; padding: 40px; color: #333; }
+    .header { display: flex; justify-content: space-between; align-items: center; }
+    .header img { height: 60px; }
+    .company-info { text-align: right; }
+    h1 { margin-top: 30px; border-bottom: 1px solid #ccc; padding-bottom: 10px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    .total-row td { font-weight: bold; }
+    .footer { margin-top: 40px; font-size: 12px; text-align: center; color: #777; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="https://your-logo-url.com/logo.png" alt="Brand Logo">
+    <div class="company-info">
+      <strong>Your Company Name</strong><br>
+      GSTIN: 22ABCDE1234F2Z5<br>
+      support@yourdomain.com<br>
+      +91-9876543210
+    </div>
+  </div>
+
+  <h1>Invoice - <%= order.orderNumber %></h1>
+
+  <p><strong>Date:</strong> <%= order.formattedDate %></p>
+  <p><strong>Customer:</strong> <%= order.shippingAddress?.name %> | <%= order.shippingAddress?.phone %></p>
+  <p><strong>Address:</strong> <%= order.fullAddress %></p>
+
+  <table>
+    <thead>
+      <tr><th>Product</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr>
+    </thead>
+    <tbody>
+      <% order.items.forEach(item => { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td><%= item.quantity %></td>
+          <td>₹<%= item.price %></td>
+          <td>₹<%= item.total %></td>
+        </tr>
+      <% }) %>
+      <tr class="total-row"><td colspan="3">Subtotal</td><td>₹<%= order.pricing.subtotal %></td></tr>
+      <tr class="total-row"><td colspan="3">Tax</td><td>₹<%= order.pricing.tax %></td></tr>
+      <tr class="total-row"><td colspan="3">Shipping</td><td>₹<%= order.pricing.shipping %></td></tr>
+      <tr class="total-row"><td colspan="3">Discount</td><td>-₹<%= order.pricing.discount %></td></tr>
+      <tr class="total-row"><td colspan="3">Total</td><td>₹<%= order.pricing.total %></td></tr>
+    </tbody>
+  </table>
+
+  <div class="footer">
+    Thank you for shopping with us!<br>
+    This is a system-generated invoice.
+  </div>
+</body>
+</html>

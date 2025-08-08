@@ -1,0 +1,39 @@
+{
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "NodeNext",
+    "outDir": "./dist",
+    "rootDir": "./",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "lib": ["esnext", "dom", "dom.iterable"],
+    "typeRoots": [
+      "./node_modules/@types",
+      "./types"
+    ],
+    "types": ["node"],
+    
+    // *** CRUCIAL CHANGE: Point paths back to SOURCE folders for type-checking ***
+    "baseUrl": "./", 
+    "paths": {
+      // These paths tell TypeScript: "When you see 'models/*', look in the 'models/*' source folder."
+      // tsc-alias will then translate this to 'dist/models/*' in the compiled JS.
+      "models/*": ["models/*"],         // Point to SOURCE 'models'
+      "middleware/*": ["middleware/*"], // Point to SOURCE 'middleware'
+      "custom.d.ts": ["custom.d.ts"] 
+    }
+    // *** END OF CRUCIAL CHANGE ***
+  },
+  "include": [
+    "./**/*.ts",
+    "./**/*.d.ts",
+    "testLogin.js"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
